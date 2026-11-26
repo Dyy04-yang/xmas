@@ -254,7 +254,7 @@
     const dt = Math.max(0.008, (nowMs - lastPointerTime) / 1000);
     const dx = event.clientX - lastPointerX;
     const dy = event.clientY - lastPointerY;
-    const deltaYaw = dx * 0.008;
+    const deltaYaw = -dx * 0.008;   // 手指往右滑，树就往右转（跟着手的方向）
     targetYaw += deltaYaw;
     targetPitch = Math.max(MIN_PITCH, Math.min(MAX_PITCH, targetPitch + dy * 0.004));
     yawVelocity = Math.max(-2.5, Math.min(2.5, deltaYaw / dt));
